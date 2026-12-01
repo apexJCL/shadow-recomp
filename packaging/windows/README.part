@@ -1,0 +1,45 @@
+Install and update (Windows)
+----------------------------
+Keep this folder together: the setup program copies game_files\ from the
+folder it runs in. Run ShadowTheHedgehog-@VERSION@-setup.exe. It installs
+for your user only (no administrator rights) to
+%LOCALAPPDATA%\Programs\ShadowTheHedgehog and adds a Start Menu entry.
+Running a newer setup installs on top and keeps your saves. Uninstall
+from Settings > Apps; your saves and settings stay in
+%LOCALAPPDATA%\ShadowTheHedgehog.
+
+Windows may warn before running the setup program or
+ShadowTheHedgehog.exe: they are built on your machine and not signed.
+SmartScreen: "More info" > "Run anyway". If the folder came as a .zip
+downloaded or copied from another machine, right-click the .zip >
+Properties > Unblock before extracting (Mark of the Web), or Windows asks
+again for every file.
+
+To keep saves and settings somewhere else, set SHADOW_DATA_DIR (a Windows
+environment variable) to that folder before starting the game.
+@if enhance@
+
+Options
+-------
+Your options live in config\config.toml in
+%LOCALAPPDATA%\ShadowTheHedgehog. config.default.toml, in the install
+folder, lists every option at its default. Copy a line from it into your
+config.toml and change it there, for example "scale = 2" under "[render]"
+to draw at twice the resolution. An update replaces config.default.toml
+but never touches your file.
+
+The game starts in a window. "fullscreen = true" under "[present]" in
+your config.toml starts it fullscreen.
+@endif@
+
+Launcher settings are KEY=value lines in config\launch.env in the same
+folder; launch.env.default in the install folder lists the defaults.
+
+Note: this is an early port. It has been brought up on Direct3D 11 from
+the intro movie through the menus into Westopolis, the first stage, under
+control; a full play-through has not been tried.
+
+Controls
+--------
+Use an XInput controller (an Xbox pad, or one Steam Input presents as
+one); XInput pad 1 is player 1.

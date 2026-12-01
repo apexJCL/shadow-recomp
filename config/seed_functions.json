@@ -1,0 +1,4 @@
+[
+  {"start": "0x00423B38", "source": "ICALL failure at boot (runs/shadow-boot/smoke1: 'Failed to resolve VA 0x00423B38', twice, during the CRT initializers). XPP's device-init routine (push ebp; mov ebp, esp; sub esp, 0x60; walks the device table 0x00423A04..0x00423A0C, once-flag 0x00423B14): it sits after the section's data header, so the disassembler never saw its start.", "observed": true},
+  {"start": "0x00289970", "source": "ICALL failure in the first stage (runs/shadow-boot/iter1-play: 'Failed to resolve VA 0x00289970', 43 times from flip 8641, Westopolis, Shadow running). Starts after int3 padding behind sub_00289900's call to the noreturn throw at 0x0037E53E (mov eax, [0x005496E4]; sub esp, 0x18; ...), so the disassembler folded it into sub_00289900.", "observed": true}
+]

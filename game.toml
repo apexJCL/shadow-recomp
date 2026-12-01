@@ -1,0 +1,199 @@
+# game.toml: what xboxrecomp-cli needs to know about Shadow The Hedgehog. The CLI reads
+# it on every command; every key and its default is in the CLI's
+# docs/manifest.md. Written by `xbr new`; the CLI never writes it again.
+schema = 1
+
+[game]
+name = "Shadow The Hedgehog"
+slug = "shadow"
+# This game's recomp_env rows and defaults (CRI ADX: the guest lock and
+# scheduler), documented in docs/env.md.
+env_header = "src/env/recomp_env_game.h"
+
+[xbe]
+path = "game_files/default.xbe"
+# The certificate's title ID: `package` refuses a dump with another one.
+title_id = 0x53450086
+# Known dumps (sha256 of default.xbe): the one the goldens are recorded on
+# (`bench golden` refuses another); empty would accept any dump.
+sha256 = ["5b16d285d60542d70f9a1e7dc1590aed4d81a4cb87f920e17a5f10b67c07b42c"]
+# The release this port is made from (shadow fingerprint --toml).
+region = 0x1  # NTSC-U
+version = 9
+title = "Shadow The Hedgehog"
+
+# Each section's sha256, for the warning another dump gets (modded code, a
+# data-only change or another release).
+[xbe.sections]
+".text" = "cb3bcd53a60d1f868f62a276460e92bb9841c1b4e4f1c779425ae16750ee8886"
+"D3D" = "28568b61c82ca58f9f81deed50ec07f178ef47f67e9b8249dc6676ceacf4a0c0"
+"DSOUND" = "0cf3bb8ad727ca1b3953c8c54adecefdc93fbc6b0fa253f2674bfb50e21c0fb4"
+"PSFD00" = "4ca3f46a835aacbc51c3d8c4e941bbd1c9897ba8c2f3997c69387619545a5370"
+"D3DX" = "289b800fa3fa8dd20177edaa5421c22fda7a150603e44d30ae2085585d1dc870"
+"XGRPH" = "12a0417e446a10e8c0932e3212467f1b9f50b67ed33c5b9d8ea1f2b7ee0f2d39"
+"XPP" = "68d091c090c3ca1df86cb972c6cb7a076050a5696d3a05d91ba535772d153ea8"
+".rdata" = "8dd50696964ec1ada2057f79f7d9dd009e921642c1372991cd1e66071142ace4"
+".data" = "ca6a665fdda1865df91ce3d20a5f0c6a370723efa090c92406bb5f84f61f5a96"
+"DOLBY" = "f0a884e7a36c81d3f6e5254ea998ced15c326d5212f2dbc341c1afb3817c780d"
+"$$XTIMAGE" = "4e40f820475aaa1d860e8d5f663f3c822e2a874798aa8aac232340516eb6c3f9"
+"$$XSIMAGE" = "d9d99c3ac5f1a9ac3b13570e353d7cb1e116e3307332b53c7d5bf2bd986c28fe"
+".XTLID" = "5ca595bc947f30f075e51da7871d2dd540c88f29700bda8ed286183d0aab3877"
+
+[cli]
+# The xboxrecomp-cli ./shadow runs: the bootstrap clones it at this release
+# tag (or commit) when it finds none; with both, the commit locks the tag.
+# `shadow pins refresh` prints the newest release.
+tag = "v0.24.0"
+commit = "61c54eb11033c3927b8aa22ba4db9942b547baad"
+url = "https://github.com/apexJCL/xboxrecomp-cli.git"
+
+[toolkit]
+# `shadow setup` clones it into external/xboxrecomp at this commit. A
+# release tag pins it too: tag = "..." (branch is then optional).
+url = "https://github.com/apexJCL/xboxrecomp.git"
+branch = "blinx2/portability"
+tag = "blinx2-v0.17.0"
+commit = "37c06e68865042d4874c0c79c3e7f06a05e312ed"
+
+[toolchain]
+# The llvm-mingw release the windows target cross-compiles with, on every host.
+llvm_mingw = "20260922"
+
+[pipeline]
+# Stamped into every generated file: fixed for the life of the game.
+game_name = "Shadow The Hedgehog"
+gen = "src/recomp/gen"
+out = "analysis"
+# Function starts the disassembler missed (ICALL failures at runtime).
+seeds = ["config/seed_functions.json"]
+# The toolkit's icall_feedback database belongs to another game: off.
+icall_seeds = false
+exclude_manual = "src/recomp_manual.c"
+
+[pipeline.disasm]
+# Every code section: without the XDK sections (D3D, DSOUND, XGRPH, ...)
+# there are no function boundaries there, and their internal calls become
+# stubs. A title whose XBE flags data sections executable sets
+# text_only = true and names its code sections in extra_sections.
+# This XBE flags .data and .rdata executable (flags 0x7, 0x6), as Breakdown
+# and BLiNX 2 do: the code sections are .text, the XDK's (D3D, D3DX, XGRPH,
+# DSOUND, XPP, DOLBY) and CRI Sofdec's PSFD00.
+text_only = true
+extra_sections = ["D3D", "D3DX", "XGRPH", "DSOUND", "PSFD00", "XPP", "DOLBY"]
+
+[build]
+# The CMake target and file name: build-win/shadow_recomp.exe
+exe = "shadow_recomp"
+# windows builds on every host (llvm-mingw); macos builds on a Mac (Apple
+# clang); linux is the native Linux build (DXVK-native), cross-built
+# against the Steam Runtime 3.0 (sniper) sysroot, the Deck's build (the
+# Deck runs it natively, never under Proton). Drop one to stop `build`
+# offering it.
+targets = ["windows", "macos", "linux"]
+linux_dir = "build-linux"
+# The enhancements layer (the menu, render scale, present shaders; stock
+# until a player changes them) and the APU's DSP JIT (the toolkit's default
+# where it has an archive for the target).
+stock_cmake = ["-DXBOXRECOMP_ENHANCE=ON", "-DXBOXRECOMP_APU_DSP=ON"]
+
+# How much memory one generated-code compile job takes sets how many run
+# at once. Unset, it is estimated (140 MiB per MB of the largest gen/
+# file); after a build, `shadow doctor` shows the measured peak on its
+# `build jobs` line, and that figure goes here.
+# [build.resources]
+# gen_job_mib = 1200
+# tool_mib = 1700        # the largest single pipeline tool (disasm)
+# tool_step = "disasm"
+
+[data]
+game_files = "game_files"
+# The Mac app's data-folder override (packaging/macos/ShadowTheHedgehog.in).
+dir_env = "SHADOW_DATA_DIR"
+
+# The golden frames (the CLI's docs/commands.md, `shadow golden` and
+# `shadow bench golden`): references recorded on native Windows (D3D11);
+# the frames are game output and stay out of git (/analysis/ is ignored).
+[golden]
+json = "config/golden/golden.json"
+frames = "analysis/golden/frames"
+
+# Packaging (a private bundle with your own dump inside): Windows, the
+# native Linux build for the Deck (no steamos/Proton bundle: the Deck runs
+# native only) and the Mac app. The launcher <app>.exe sits beside
+# shadow_recomp.exe, and the name is the data folder too.
+[package]
+app = "ShadowTheHedgehog"
+product = "shadow-recomp"
+targets = ["windows", "linux", "macos"]
+# macos: ShadowTheHedgehog.app in a DMG, with the Homebrew dylibs the Mac
+# build links (SDL3, OpenSSL's libcrypto and libepoxy); the launcher and
+# Info.plist are the game's own, in packaging/macos/.
+brew = ["sdl3", "openssl", "libepoxy"]
+content = "packaging"
+templates = "packaging"
+icon = "xbe"
+
+# The bench (the CLI's docs/commands.md, `shadow bench`): the host facts
+# (BENCH_HOST, BENCH_DIR, ...) come from the environment or
+# scripts/bench.env, never from here. The toolkit's Proton tests are not
+# run before a golden: the Deck runs the native build, and the PC is the
+# Windows host.
+[bench]
+remote_name = ""
+main_branch = "main"
+toolkit_branch = "posix-host/portability"
+toolkit_tests = false
+
+# The public repo (opt-in): `shadow public init`, then each round
+# `shadow public export` and the push it prints; the private notes, the
+# patterns and the rewrite rules stay out of it. See the CLI's
+# docs/layout.md.
+[public]
+url = "git@github.com:apexJCL/shadow-recomp.git"
+author = "carlos <4037632+apexJCL@users.noreply.github.com>"
+
+# The player build wizard (the CLI's docs/wizard.md): a windowed program
+# that clones this repo at the release tag, checks the host, asks for the
+# dump, a target and these options, and runs package. `./shadow wizard
+# build` makes its downloads from this table at a tag, and
+# .github/workflows/release-wizard.yml attaches them to the release.
+[wizard]
+repo = "https://github.com/apexJCL/shadow-recomp.git"
+# The wizard offers windows, steamos and macos only (the CLI's
+# wizard/internal/gamecfg), so the native Linux build (the Deck) stays a
+# by-hand `shadow package linux`, as Breakdown's does.
+targets = ["windows", "macos"]
+# No icon: the CLI's generic gamepad glyph. The game's art and its
+# publisher's marks are not mine to publish; the bundle's own icon comes
+# from the player's XBE ([package] icon).
+
+# The wizard's open-source credits (xboxrecomp-cli docs/wizard.md,
+# Credits): this repo is mine, listed first, before the CLI's repos.
+[[wizard.credit]]
+name = "shadow-recomp"
+role = "this recompilation of Shadow The Hedgehog for PC and Mac"
+license = "MIT"
+url = "https://github.com/apexJCL/shadow-recomp"
+own = true
+
+# Only the basic tweaks: everything else (filter, anisotropic filtering,
+# pacing, the menu, the mods) is in config.default.toml and the in-game
+# menu.
+[[wizard.option]]
+key = "scale"
+label = "Render scale"
+hint = "Draws the game sharper on a big screen; needs a faster graphics card."
+kind = "range"
+# The toolkit's render.scale stops at 4 (SCALE_MAX in src/enhance/enhance.c).
+min = 1
+max = 4
+default = 1
+config = "render.scale"
+labels = { "1" = "as on the Xbox", "2" = "twice as sharp", "3" = "three times", "4" = "four times, the sharpest" }
+
+[[wizard.option]]
+key = "fullscreen"
+label = "Start fullscreen"
+kind = "bool"
+default = false
+config = "present.fullscreen"

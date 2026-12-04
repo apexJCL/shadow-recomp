@@ -1,0 +1,5 @@
+{
+  "title": "Shadow The Hedgehog",
+  "description": "A native port of Shadow The Hedgehog (original Xbox) for Windows and macOS, made by static recompilation.",
+  "install_notes": "Download the Shadow The Hedgehog build wizard for your system from the releases page and run it. It builds the game on your computer from your own Shadow The Hedgehog disc: an Xbox disc image (.iso) or its extracted folder. No game files are included or downloaded: you need your own copy."
+}

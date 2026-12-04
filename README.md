@@ -18,7 +18,7 @@ once it is built.
 > | Your computer | Download |
 > |---|---|
 > | Windows 10 or 11 (x86-64) | `shadow-wizard-<version>-windows-x64.zip` |
-> | Mac (Apple silicon) | `shadow-wizard-<version>-macos.zip` |
+> | Mac (Apple silicon) | `shadow-wizard-<version>-macos-arm64.zip` |
 <!-- /xbr:readme:download -->
 
 **No game is included.** You need your own legally obtained copy of
@@ -81,18 +81,19 @@ setup.
 
 ## Status
 
-**Early days.** The intro movie, the menus and Westopolis, the first
-stage, play under control on all three systems below. Nobody has played
-the whole game through on the port yet: expect crashes further in, and
-report them.
+**Released and playable.** The intro movie, the menus and Westopolis, the
+first stage, play under control on all three systems below, and the
+wizard builds the game for Windows and the Mac. Nobody has played the
+whole game through on the port yet: if a later stage stops,
+[report it](#report-a-bug).
 
 | You play on | Graphics | State |
 |---|---|---|
-| Windows 10 or 11 | Direct3D 11 | The intro, the menus and Westopolis, under control. The reference the other two are checked against. |
-| Mac (Apple silicon) | Metal | The intro, the menus and Westopolis, under control. |
-| Steam Deck, Linux PC (native) | Direct3D 11 (DXVK, Vulkan) | Runs into Westopolis; tested less than the other two. A Linux program: no Proton. |
+| Windows 10 or 11 | Direct3D 11 | Playable: the intro, the menus and Westopolis. The reference the other two are checked against. |
+| Mac (Apple silicon) | Metal | Playable: the intro, the menus and Westopolis. |
+| Steam Deck, Linux PC (native) | Direct3D 11 (DXVK, Vulkan) | Playable into Westopolis; tested less than the other two. A Linux program: no Proton. Built by hand, not in the wizard yet. |
 
-Top known issues:
+Known issues:
 
 - Only the first stage has been played; later stages may stop on code the
   port has not met yet.
@@ -109,8 +110,8 @@ Top known issues:
 
 F10 on the keyboard (Guide+A, or Back+L3 held on a pad) opens a menu over
 the game while it keeps running. Its pages: Render (scale, aspect,
-filtering, movies), Shaders, Mods, Stats, Controls, Saves and Files. Most
-settings apply at once; Save keeps what you changed.
+filtering, movies), Shaders, Audio (volume), Mods, Stats, Controls, Saves
+and Files. Most settings apply at once; Save keeps what you changed.
 
 <!-- TODO(screenshot): the menu's Render page over the game -->
 > *Screenshot to come: the in-game menu.*

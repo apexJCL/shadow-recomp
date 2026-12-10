@@ -7,7 +7,7 @@
 [project]
 name = "shadow"
 version = "0"
-description = "Shadow The Hedgehog static recompilation: the tools environment (the CLI is xboxrecomp-cli)"
+description = "Shadow the Hedgehog static recompilation: the tools environment (the CLI is xboxrecomp-cli)"
 requires-python = ">=3.9"
 dependencies = [
   "cmake",

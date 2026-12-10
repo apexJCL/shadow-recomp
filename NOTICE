@@ -1,4 +1,4 @@
-Shadow The Hedgehog static recompilation: notices
+Shadow the Hedgehog static recompilation: notices
 =================================================
 
 This repository's own code is MIT licensed (see LICENSE).
@@ -168,6 +168,6 @@ xboxrecomp-NOTICE) and LICENSE (as xboxrecomp-LICENSE).
 Game data
 ---------
 
-Shadow The Hedgehog is not part of this repository. No game files, assets,
+Shadow the Hedgehog is not part of this repository. No game files, assets,
 saves or recompiled game code are included. You need your own copy of the game
 to build and run it.

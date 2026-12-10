@@ -1,4 +1,4 @@
-# Shadow The Hedgehog options: every key at its default. Each default is the stock
+# Shadow the Hedgehog options: every key at its default. Each default is the stock
 # behaviour except three: present.pacing sleeps (the frames are the same as
 # the console's spin and it frees a CPU core), the in-game menu is on
 # (closed, it changes no frame; the game loses only the presses of the

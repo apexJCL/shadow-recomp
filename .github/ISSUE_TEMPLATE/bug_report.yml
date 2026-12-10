@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for testing Shadow The Hedgehog. Each answer below saves a round of
+        Thanks for testing Shadow the Hedgehog. Each answer below saves a round of
         questions. **Never attach your game files, a disc image, a save
         file or a built bundle:** they hold the game, and posting them here
         makes them public. Logs and screenshots are fine.
@@ -49,7 +49,7 @@ body:
     attributes:
       label: Your copy of the game
       description: |
-        This port supports one release of Shadow The Hedgehog (title ID 0x53450086, NTSC-U, version 9). The README's
+        This port supports one release of Shadow the Hedgehog (title ID 0x53450086, NTSC-U, version 9). The README's
         "Supported game version" box has the details. The wizard checks your copy on its Dump page;
         by hand, `./shadow fingerprint /path/to/your/disc.iso` says the same.
       options:

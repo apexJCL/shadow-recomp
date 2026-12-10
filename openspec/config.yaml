@@ -1,7 +1,7 @@
 schema: spec-driven
 
 context: |
-  Project: static recompilation of the original Xbox game Shadow The Hedgehog (title
+  Project: static recompilation of the original Xbox game Shadow the Hedgehog (title
   0x53450086) into a native executable, built on the xboxrecomp toolkit and
   driven by xboxrecomp-cli (./shadow).
   Layout: src/main.c is the host entry point; src/recomp_manual.c holds
